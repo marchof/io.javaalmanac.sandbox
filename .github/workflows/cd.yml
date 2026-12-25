@@ -146,7 +146,7 @@ jobs:
         name: sandbox.jar
         path: ${{ matrix.jdk.docker }}
     - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
       with:
         role-to-assume: arn:aws:iam::830482727482:role/github-workflow-io.javaalmanac.sandbox
         aws-region: eu-central-1
@@ -162,7 +162,7 @@ jobs:
         docker inspect sandbox
         docker push $ECR_REGISTRY/$ECR_REPOSITORY:$LATEST_TAG
     - name: Update Lambda
-      uses: aws-actions/aws-lambda-deploy@d496277188b89f0be02d7a2216fc912c0427702a # v1.1.2
+      uses: aws-actions/aws-lambda-deploy@7e433b7373c0aa43cf2ca1bd32b3f670e60c5759 # v1.2.0
       with:
         function-name: jdk-sandbox-${{ matrix.jdk.version }}
         package-type: Image
